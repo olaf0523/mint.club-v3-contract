@@ -15,6 +15,16 @@ const BABY_TOKEN = {
   stepPrices: [wei(0), wei(2), wei(3), wei(4), wei(5), wei(7), wei(10), wei(15) ]
 };
 
+// TODO: NFT Test
+// const BABY_NFT = {
+//   name: 'Baby NFT',
+//   symbol: 'BNFT',
+//   reserveToken: null, // Should be set later
+//   maxSupply: 100,
+//   stepRanges: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+//   stepPrices: [wei(0), wei(1), wei(2), wei(3), wei(4), wei(5), wei(6), wei(7), wei(8), wei(9) ]
+// };
+
 function computeCreate2Address(saltHex, bytecode, deployer) {
   return web3.utils.toChecksumAddress(
     `0x${web3.utils
