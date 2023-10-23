@@ -40,16 +40,14 @@ describe('Bond', function () {
     const BaseToken = await ethers.deployContract('TestToken', [wei(200000000)]); // supply: 200M
     await BaseToken.waitForDeployment();
 
-    // console.log('-222222', [TokenImplementation, NFTImplementation, Bond, BaseToken]);
-
-    return [TokenImplementation, NFTImplementation, Bond, BaseToken];
+    return [TokenImplementation, Bond, BaseToken];
   }
 
-  let TokenImplementation, NFTImplementation, Bond, BaseToken;
+  let TokenImplementation, Bond, BaseToken;
   let owner, alice, bob;
 
   beforeEach(async function () {
-    [TokenImplementation, NFTImplementation, Bond, BaseToken] = await loadFixture(deployFixtures);
+    [TokenImplementation, Bond, BaseToken] = await loadFixture(deployFixtures);
     [owner, alice, bob] = await ethers.getSigners();
     BABY_TOKEN.bondParams.reserveToken = BaseToken.target; // set BaseToken address
   });
